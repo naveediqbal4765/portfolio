@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
-    // Apply the saved theme (or the system theme) before the page paints, so it doesn't flash
+    // theme
     try {
       var saved = localStorage.getItem('theme');
       if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -14,28 +14,29 @@
   </script>
   <title>Naveed Iqbal – FDE Student</title>
 
-  <!-- Tailwind v4 (browser build, no install needed) -->
+  <!-- CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <!-- Font Awesome icons -->
+  <!-- icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <!-- Fonts: pixel heading font + mono body font -->
+  <!-- fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <style type="text/tailwindcss">
+    /* default/light mode fonts and colors scheme */
     @theme {
       --color-paper: #fff8ec;
       --color-ink: #1b1b2f;
       --color-brand: #ff6b35;
       --color-accent: #2ec4b6;
       --color-soft: #ffe8c7;
-      --color-night: #1b1b2f;   /* never changes: dark text on bright backgrounds */
-      --color-cream: #ffe8c7;   /* never changes: the light tile behind the pixel photo */
+      --color-night: #1b1b2f;   
+      --color-cream: #ffe8c7;   
       --font-pixel: "Press Start 2P", monospace;
       --font-body: "Space Mono", monospace;
     }
-    /* DARK MODE: same names, new values. Everything using them flips automatically. */
+    /* dark mode color scheme */
     .dark {
       color-scheme: dark;
       --color-paper: #15152a;
@@ -45,9 +46,7 @@
     html { scroll-behavior: smooth; }
     body { font-family: var(--font-body); }
 
-    /* PIXEL MOUSE CURSOR: small SVG files in the assets/ folder.
-       Format: cursor: url(image) hotspot-x hotspot-y, fallback;
-       The hotspot is the exact pixel that counts as the click point. */
+     /* mouse cursor (svgs) */
     html, body {
       cursor: url("assets/cursor-arrow.svg") 2 2, auto;
     }
@@ -55,16 +54,15 @@
       cursor: url("assets/cursor-hand.svg") 12 2, pointer;
     }
 
-    /* MINI ME: a sprite sheet with 5 frames side by side (idle, blink, walk 1, walk 2, jump).
-       Each frame is 60x69px; background-position picks the frame, steps() makes it flip, not slide. */
+    /* (mini me) a sprite sheet with 5 frames side by side (idle, blink, walk 1, walk 2, jump). */
     .mini-sprite { width: 60px; height: 69px; background: url("assets/mini-sprite.png") 0 0 / 300px 69px no-repeat; image-rendering: pixelated; }
     .mini-sprite[data-state="idle"] { animation: mini-idle 3.2s steps(1, end) infinite; }   /* stands, blinks now and then */
     .mini-sprite[data-state="walk"] { animation: mini-walk .4s steps(1, end) infinite; }    /* walking frames while the page scrolls */
-    .mini-sprite[data-state="jump"] { background-position: -240px 0; }                  /* arms-up frame during the jump */
+    .mini-sprite[data-state="jump"] { background-position: -240px 0; }                  /* arms up frame during the jump */
     @keyframes mini-idle { 0% {background-position: 0 0} 92% {background-position: -60px 0} 96% {background-position: 0 0} 100% {background-position: 0 0} }
     @keyframes mini-walk { 0% {background-position: -120px 0} 50% {background-position: -180px 0} 100% {background-position: -120px 0} }
 
-    /* The jump itself: squash, stretch up, land with a squash. The shadow shrinks while he is in the air. */
+    /* (The jump itself) squash, stretch up, land with a squash. The shadow shrinks while he is in the air. */
     .mini-hop { transform-origin: 50% 100%; }
     .mini.jumping .mini-hop { animation: mini-hop .6s ease-out; }
     .mini.jumping .mini-shadow { animation: mini-shadow .6s ease-out; }
@@ -77,7 +75,7 @@
     }
     @keyframes mini-shadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(.5); opacity: .5; } }
 
-    /* Visitors who turned animations off in their system: mini me just stands still */
+    /* for visitors who turned animations off in their system, mini me just stands still */
     @media (prefers-reduced-motion: reduce) {
       .mini-sprite, .mini-hop, .mini-shadow { animation: none !important; }
     }
@@ -85,7 +83,7 @@
 </head>
 
 <body class="bg-paper text-ink antialiased">
-
+/* header section */
 
   <header class="sticky top-0 z-50 border-b-4 border-ink bg-paper">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-4">
@@ -110,7 +108,7 @@
 
   <main id="top">
 
-    <!-- HERO -->
+    /* hero section  */
     <section class="mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 py-16 md:flex-row md:py-24">
       <div class="w-full text-center md:w-1/2 md:text-left">
         <p class="mb-3 text-lg">Hi, I am</p>
@@ -152,7 +150,7 @@
       </div>
     </section>
 
-    <!-- SELECTED WORK -->
+    /* my work section  */
     <section id="work" class="border-y-4 border-ink bg-soft">
       <div class="mx-auto max-w-6xl px-6 py-16">
         <h2 class="font-pixel text-xl md:text-2xl">My Work</h2>
@@ -160,7 +158,7 @@
 
         <div class="mt-10 flex flex-col gap-8 sm:flex-row sm:flex-wrap">
 
-          <!-- Card 1 -->
+          /* card 1 */
           <a href="https://github.com/naveediqbal4765/SmartAssistant-FYP" target="_blank" rel="noopener" class="group block sm:w-[calc(50%-1rem)] border-4 border-ink bg-paper shadow-[8px_8px_0_0_var(--color-ink)] transition hover:-translate-y-1">
             <div class="flex h-48 items-center justify-center border-b-4 border-ink bg-brand font-pixel text-4xl text-white">FYP</div>
             <div class="p-5">
@@ -171,7 +169,7 @@
             </div>
           </a>
 
-          <!-- Card 2 -->
+          /* card 2 */
           <a href="https://github.com/naveediqbal4765/Database-APIs-week-4" target="_blank" rel="noopener" class="group block sm:w-[calc(50%-1rem)] border-4 border-ink bg-paper shadow-[8px_8px_0_0_var(--color-ink)] transition hover:-translate-y-1">
             <div class="flex h-48 items-center justify-center border-b-4 border-ink bg-accent font-pixel text-4xl text-night">SQL</div>
             <div class="p-5">
@@ -182,7 +180,7 @@
             </div>
           </a>
 
-          <!-- Card 3 (three repos, so links sit inside a div instead of one big link) -->
+          /* card 3 */
           <div class="block sm:w-[calc(50%-1rem)] border-4 border-ink bg-paper shadow-[8px_8px_0_0_var(--color-ink)]">
             <div class="flex h-48 items-center justify-center border-b-4 border-ink bg-ink font-pixel text-4xl text-paper">PY</div>
             <div class="p-5">
@@ -196,7 +194,7 @@
             </div>
           </div>
 
-          <!-- Card 4 -->
+          /* card 4 */
           <a href="https://github.com/naveediqbal4765" target="_blank" rel="noopener" class="group block sm:w-[calc(50%-1rem)] border-4 border-ink bg-paper shadow-[8px_8px_0_0_var(--color-ink)] transition hover:-translate-y-1">
             <div class="flex h-48 items-center justify-center border-b-4 border-ink bg-soft text-6xl"><i class="fa-brands fa-github"></i></div>
             <div class="p-5">
@@ -210,7 +208,7 @@
       </div>
     </section>
 
-    <!-- ABOUT -->
+    /* about me section  */
     <section id="about" class="mx-auto max-w-6xl px-6 py-16">
       <h2 class="font-pixel text-xl md:text-2xl">About me</h2>
       <p class="mt-6 max-w-2xl">
@@ -239,13 +237,13 @@
       </div>
     </section>
 
-    <!-- EDUCATION -->
+    /* education section  */
     <section id="education" class="border-y-4 border-ink bg-soft">
       <div class="mx-auto max-w-6xl px-6 py-16">
         <h2 class="font-pixel text-xl md:text-2xl">Education</h2>
         <div class="mt-10 space-y-8 border-l-4 border-ink pl-6 md:pl-8">
 
-          <!-- Entry 1 -->
+          /* entry 1  */
           <div class="relative">
             <span class="absolute -left-[2.15rem] top-1 size-4 border-4 border-ink bg-brand md:-left-[2.65rem]"></span>
             <div class="border-4 border-ink bg-paper p-5 shadow-[6px_6px_0_0_var(--color-ink)]">
@@ -255,7 +253,7 @@
             </div>
           </div>
 
-          <!-- Entry 2 -->
+          /* entry 2  */
           <div class="relative">
             <span class="absolute -left-[2.15rem] top-1 size-4 border-4 border-ink bg-accent md:-left-[2.65rem]"></span>
             <div class="border-4 border-ink bg-paper p-5 shadow-[6px_6px_0_0_var(--color-ink)]">
@@ -270,7 +268,7 @@
       </div>
     </section>
 
-    <!-- SKILLS -->
+    /* skills section  */
     <section id="skills">
       <div class="mx-auto max-w-6xl px-6 py-16">
         <h2 class="font-pixel text-xl md:text-2xl">Skills</h2>
@@ -290,7 +288,7 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
+    /* contact me section  */
     <section id="contact" class="mx-auto max-w-6xl px-6 py-16 text-center">
       <h2 class="font-pixel text-xl md:text-2xl">Let's talk</h2>
       <p class="mx-auto mt-4 max-w-md">Have a project or an opportunity in mind? Send me an email.</p>
@@ -305,7 +303,7 @@
     &copy; 2026 Naveed Iqbal
   </footer>
 
-  <!-- MINI ME: fixed in the bottom-left corner, ignores the mouse so it never blocks anything -->
+  /* (minime) fixed in the bottom left corner, ignores the mouse so it never blocks anything */
   <div id="mini" class="mini pointer-events-none fixed bottom-[max(0.5rem,env(safe-area-inset-bottom))] left-2 z-40 origin-bottom-left scale-50 opacity-90 sm:scale-75 md:bottom-4 md:left-4 md:scale-100 md:opacity-100" aria-hidden="true">
     <div class="relative">
       <div class="mini-shadow absolute bottom-1 left-1/2 h-1 w-10 -translate-x-1/2 bg-night/25"></div>
@@ -314,7 +312,7 @@
   </div>
 
   <script>
-    // Dark / light toggle: flips the "dark" class on <html> and remembers the choice
+    /* Dark / light toggle: flips the dark class on <html> and remembers the choice */
     var toggleBtn = document.getElementById('theme-toggle');
     var toggleIcon = toggleBtn.querySelector('i');
 
@@ -334,7 +332,7 @@
   </script>
 
   <script>
-    // Mini me: walks while scrolling, jumps when a new section reaches the middle of the screen
+    /* (minime) walks while scrolling, jumps when a new section reaches the middle of the screen */
     (function () {
       var mini = document.getElementById('mini');
       var sprite = document.getElementById('mini-sprite');
@@ -366,8 +364,8 @@
         setState('walk'); calmSoon();
       });
 
-      // MARKERS: the bottom border of every section. When one passes the line where his feet are
-      // (just above the bottom of the screen), he hops over it. Works scrolling down and up.
+      /* MARKERS: the bottom border of every section. When one passes the line where his feet are
+            (just above the bottom of the screen), he hops over it. Works scrolling down and up. */
       var sections = Array.prototype.slice.call(document.querySelectorAll('main > section'));
       function markerY() { return mini.getBoundingClientRect().bottom - 6; }   // his feet, at any screen size
       function readBelow() {
